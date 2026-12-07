@@ -10,9 +10,23 @@ timer = 15
 gameover = False
 allquestions = []
 question = []
+def on_mouse_down(pos) :
+    for option in options :
+        global currentquestion
+        global gameover
+        if option.collidepoint(pos) :
+            optionclicked = options.index(option) + 1
+            if optionclicked == int(question[5]) :
+                currentquestion  += 1 
+                nextquestion()
+            else :
+                gameover = True
+
+
+
 def readfile() :
     global allquestions
-    file = open("questions.txt","r")
+    file = open("pgzrun projects/questions.txt","r")
     allquestions = file.readlines()
 def timercount() :
     global timer
@@ -41,6 +55,7 @@ questionbox = Rect(30,75,582,200)
 skipbox = Rect(650,300,120,270)
 timerbox = Rect(650,75,122,200)
 messagebox = Rect(0,5,800,60)
+options = [option1,option2,option3,option4]
 readfile()
 nextquestion()
 def draw() :
