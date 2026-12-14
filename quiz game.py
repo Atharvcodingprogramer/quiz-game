@@ -2,6 +2,7 @@ import pgzrun
 WIDTH = 800
 HEIGHT = 600
 TITLE = "Quiz game" 
+score = 0
 
 gameover = False
 currentquestion = 0
@@ -14,11 +15,17 @@ def on_mouse_down(pos) :
     for option in options :
         global currentquestion
         global gameover
+        global score
         if option.collidepoint(pos) :
             optionclicked = options.index(option) + 1
             if optionclicked == int(question[5]) :
                 currentquestion  += 1 
-                nextquestion()
+                score += 1
+                if currentquestion >= 11 :
+                    gameover = True
+
+                else :
+                    nextquestion()
             else :
                 gameover = True
 
@@ -26,14 +33,16 @@ def on_mouse_down(pos) :
 
 def readfile() :
     global allquestions
-    file = open("pgzrun projects/questions.txt","r")
+    global gameover
+    file = open("questions.txt","r")
     allquestions = file.readlines()
 def timercount() :
     global timer
     if timer > 0 :
        timer = timer - 1
     else :
-        gameover()
+        gameover = True
+
 
 def nextquestion() :
     global question
@@ -79,5 +88,9 @@ def draw() :
 
 
 def update() :
-    pass
+    global question
+    
+    if gameover == True :
+        question = ["gameover your score was " + str(score),"-","-","-","-","5"]
+
 pgzrun.go()
